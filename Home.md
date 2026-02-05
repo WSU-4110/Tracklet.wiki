@@ -51,5 +51,3 @@ The project is developed as part of CSC 4110 – Software Engineering, following
 * Estimated capacity: ~24 hours per student per sprint
 
 * Tasks must be fine-grained (≤16 hours)
-
-* Sprint documentation is graded
