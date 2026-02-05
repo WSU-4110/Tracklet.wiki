@@ -39,9 +39,8 @@ Allow users to register and log in securely to access their stored purchase data
 - Login page UI  
 - Login error handling and redirects  
 
-**Owner(s):**  
-- Frontend: Yousef Eltobji  
-- Backend: Kotyba Abuchaar  
+**Owner:**  
+
 
 ---
 
@@ -58,7 +57,7 @@ Ensure all item and receipt data is stored securely and isolated per user.
 - Supabase Row Level Security (RLS) policies  
 - Access control validation  
 
-**Owner(s):**  
+**Owner:**  
 - Backend: Kotyba Abuchaar  
 
 ---
@@ -76,7 +75,7 @@ Ensure user data persists across logins and devices.
 - Fetch data on user login  
 - Validate persistence after logout  
 
-**Owner(s):**  
+**Owner:**  
 - Backend: Kotyba Abuchaar  
 - Frontend: Yousef Eltobji  
 
@@ -96,7 +95,7 @@ Allow users to add purchased items to their inventory.
 - Save item to database  
 - Display item in inventory  
 
-**Owner(s):**  
+**Owner:**  
 - Frontend: Yousef Eltobji  
 - Backend: Kotyba Abuchaar  
 
@@ -115,7 +114,7 @@ Display all user items in a searchable inventory list.
 - Fetch items from database  
 - Empty state handling  
 
-**Owner(s):**  
+**Owner:**  
 - Frontend: Yousef Eltobji  
 
 ---
