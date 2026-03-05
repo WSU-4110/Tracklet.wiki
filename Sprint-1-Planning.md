@@ -1,9 +1,5 @@
 # Sprint 1 Plan
 
-_Last updated: 02/19/2026_
-
----
-
 # Sprint 1 Meeting Details
 **Meeting Date:** 02/02/2026  
 **Meeting Type:** Sprint Planning  
