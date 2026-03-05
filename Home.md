@@ -16,7 +16,7 @@ The project is developed as part of CSC 4110 – Software Engineering, following
 
 * Kotyba Abuchaar – Back-End Developer
 
-* Adam Saadeh – Quality Assurance
+* Adam Saadeh – Quality Assurance/ Backend
 
 ## Technology Stack
 
