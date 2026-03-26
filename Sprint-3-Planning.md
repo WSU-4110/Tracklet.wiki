@@ -92,6 +92,7 @@ The goal of Sprint 3 is to **enhance core features and introduce advanced functi
 - Sprint tracking  
 - Issue organization  
 - Documentation  
+- Receipt upload integration (With Yousef)
 
 ---
 
