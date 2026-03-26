@@ -8,6 +8,17 @@ The goal of Sprint 3 is to **enhance core features and introduce advanced functi
 - Performance optimization  
 
 ---
+## Sprint 3 Meeting Details
+**Meeting Date:** 03/23/2026
+**Meeting Type:** Sprint Planning & Review  
+**Location:** Microsoft Teams  
+
+**Participants:**  
+- Salem Kalefa  
+- Omar Ghabbour  
+- Yousef Eltobji  
+- Kotyba Abuchaar  
+- Adam Saadeh  
 
 ## Sprint 3 User Stories & Tasks
 
