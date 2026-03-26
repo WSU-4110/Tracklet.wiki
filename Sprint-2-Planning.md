@@ -1,9 +1,13 @@
-# Sprint 2 Plan
+# Sprint 2 Plan (UPDATED)
 
-# Sprint 2 Meeting Details
-**Meeting Date:** 03/2/2026  
-**Meeting Type:** Sprint Planning  
-**Location:** Microsoft Teams
+_Last updated: 03/26/2026_
+
+---
+
+## Sprint 2 Meeting Details
+**Meeting Date:** 03/06/2026
+**Meeting Type:** Sprint Planning & Review  
+**Location:** Microsoft Teams  
 
 **Participants:**  
 - Salem Kalefa  
@@ -12,163 +16,114 @@
 - Kotyba Abuchaar  
 - Adam Saadeh  
 
-During this meeting, Team Tracklet reviewed the progress made during Sprint 1 and planned the next development phase. Sprint 2 focuses on implementing **core inventory functionality**, allowing users to manage purchased items within the system.
+---
+
+## Sprint 2 Goal
+The goal of Sprint 2 was to **build the core user workflow and dashboard experience**, including:
+
+- Fully functional dashboard UI  
+- Item CRUD operations (add, edit, delete, view)  
+- Database schema and security setup  
+- Authentication improvements  
+- Integration between frontend and Supabase backend  
 
 ---
 
-# Sprint 2 Goal
+## What Was Actually Completed 
 
-The goal of Sprint 2 is to implement **item inventory management features**, allowing authenticated users to:
-
-- Add purchased items to their inventory
-- View stored inventory items
-- Edit item details
-- Delete item records
-
-This sprint builds on the authentication and system infrastructure created during Sprint 1.
+### Authentication Improvements (FR-1)
+- Login page updated and fixed  
+- Registration page enhanced with **first name and last name fields**  
+- Server actions for authentication refactored  
+- Error handling improved  
 
 ---
 
-# Sprint Capacity
-
-- **Sprint Length:** 4 weeks  
-- **Expected effort per student:** ~24 hours  
-- **Team Size:** 5 members  
-- **Estimated Team Capacity:** ~120 person-hours  
-
-Sprint planning ensured that assigned work does not exceed team capacity.
-
----
-
-# Sprint 2 User Stories & Tasks
+### Database & Security (FR-20)
+- Supabase **items table created**
+- Schema includes:
+  - id (UUID)
+  - user_id (linked to auth.users)
+  - name, store, purchase_date
+  - category, price, receipt_url
+  - timestamps
+- **Row Level Security (RLS)** policies implemented:
+  - Users can only access their own data
 
 ---
 
-## User Story 1: Add Purchased Item
-**FR2 – Add Purchased Item (Priority 1)**
-
-> *As a logged-in user, I want to add purchased items so that I can track receipts, returns, and warranties.*
-
-**Related GitHub Issue:**  
-`[FR-2] Add Purchased Item`
-
-### Tasks
-- Create item input form
-- Implement required field validation
-- Store item data in Supabase database
-- Associate item with authenticated user
-- Display confirmation message after creation
+### Dashboard & UI (FR-8)
+- Initial dashboard page created  
+- Sidebar navigation implemented:
+  - Collapsed by default  
+  - Expands on hover  
+  - Fixed alignment and sizing issues  
+- Item list integrated into dashboard  
 
 ---
 
-## User Story 2: View Inventory
-**FR8 – View Item Inventory List (Priority 1)**
-
-> *As a user, I want to view all stored items in my inventory.*
-
-**Related GitHub Issue:**  
-`[FR-8] View Inventory`
-
-### Tasks
-- Retrieve items from Supabase database
-- Display inventory list in dashboard
-- Show item details (name, store, purchase date)
-- Display empty state if no items exist
+### Item Functionality (FR-2, FR-3, FR-4)
+- Add item form working  
+- Edit item functionality implemented  
+- Delete item functionality implemented  
+- UI updated dynamically after actions  
 
 ---
 
-## User Story 3: Edit Item Details
-**FR3 – Edit Item Details (Priority 2)**
-
-> *As a user, I want to update item information if I entered something incorrectly.*
-
-**Related GitHub Issue:**  
-`[FR-3] Edit Item Details`
-
-### Tasks
-- Implement edit button for items
-- Populate form with existing item data
-- Allow user to update item information
-- Save updated item data to database
+### 🔗 Backend Integration
+- Server helper created to fetch user items  
+- Connected Supabase data to frontend  
+- Data loads properly after login  
 
 ---
 
-## User Story 4: Delete Item Record
-**FR4 – Delete Item Records (Priority 2)**
+## Sprint 2 Task Ownership
 
-> *As a user, I want to delete items from my inventory.*
-
-**Related GitHub Issue:**  
-`[FR-4] Delete Item Records`
-
-### Tasks
-- Add delete button to inventory items
-- Display confirmation dialog
-- Delete item from Supabase database
-- Refresh inventory list after deletion
+### Yousef Eltobji (Fullstack)
+- Dashboard UI (FR-8-2)
+- Sidebar navigation improvements (FR-8-3)
+- Item fetching helper integration (FR-8-1)
+- Supabase schema + RLS implementation (FR-20-2)
 
 ---
 
-# Sprint 2 Task Ownership
-
-## Yousef Eltobji (Frontend Development)
-
-- Design inventory dashboard interface
-- Implement inventory list UI
-- Connect UI to Supabase item retrieval
-- Implement delete item interaction
+### Kotyba Abuchaar (Frontend / Backend)
+- Signup page enhancements (FR-1-5)
+- Authentication UI improvements  
 
 ---
 
-## Adam Saadeh (Backend Integration)
-
-- Design Supabase database schema for items
-- Implement database insert operations
-- Implement database delete operations
-- Ensure items are linked to authenticated users
+### Omar Ghabbour (Backend)
+- Authentication server actions refactor (FR-1-4)
 
 ---
 
-## Omar Ghabbour (Backend Logic)
-
-- Implement update item functionality
-- Handle server actions for item editing
-- Implement validation logic
+### Adam Saadeh (Backend / Database)
+- Database provisioning (FR-20-1)
+- Delete item functionality (FR-4)
 
 ---
 
-## Salem Kalefa (Frontend Development)
-
-- Implement add-item form UI
-- Connect form to backend database insert
-- Display validation errors and success messages
+### Salem Kalefa (Project Manager)
+- Issue tracking and sprint coordination  
+- GitHub management and support  
 
 ---
 
-## Kotyba Abuchaar (Quality Assurance / Testing)
+## Non-Functional Requirements Addressed
 
-- Test item creation functionality
-- Verify item editing functionality
-- Test deletion flow
-- Log bugs and UI issues
+- **NFR1 – Performance:** Efficient data fetching and UI updates  
+- **NFR2 – Security:** RLS + Supabase auth integration  
+- **NFR3 – Usability:** Improved dashboard and navigation  
+- **NFR4 – Availability:** Stable deployment locally  
+- **NFR5 – Reliability:** CRUD operations working consistently  
 
 ---
 
-# Non-Functional Requirements Addressed
+## Notes
 
-The following NFRs will be reinforced during Sprint 2:
+- All work completed through **feature branches + PR reviews**
+- No direct commits to `main`
+- Sprint 2 successfully delivered **core product functionality**
 
-### NFR1 – Performance
-Efficient database queries for inventory retrieval.
-
-### NFR2 – Security & Privacy
-Row Level Security ensures users only access their own items.
-
-### NFR3 – Usability
-Clear and intuitive UI for managing inventory.
-
-### NFR4 – Availability
-Supabase cloud services ensure consistent data availability.
-
-### NFR5 – Reliability
-Error handling implemented for database operations.
+---
