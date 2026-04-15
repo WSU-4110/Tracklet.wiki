@@ -6,17 +6,17 @@ Tracklet is a web application designed to help users organize their purchases by
 
 The project is developed as part of CSC 4110 – Software Engineering, following Agile/Scrum practices with sprint planning, task breakdown, and individual contribution tracking through GitHub.
 
-## Team Members & Roles
+## Team Members
 
-* Salem Kalefa – Project Manager
+* Salem Kalefa
 
-* Omar Ghabbour – UI/UX Designer
+* Omar Ghabbour
 
-* Yousef Eltobji – Front-End Developer
+* Yousef Eltobji
 
-* Kotyba Abuchaar – Back-End Developer
+* Kotyba Abuchaar
 
-* Adam Saadeh – Quality Assurance/ Backend
+* Adam Saadeh
 
 ## Technology Stack
 
