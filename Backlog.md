@@ -241,14 +241,17 @@ Enhance authentication flow and user experience.
 ---
 
 # Sprint 3 Goal
-Sprint 3 focuses on **feature expansion and product polish**, introducing advanced tracking functionality and improving user experience.
+Sprint 3 focused on **feature expansion and product polish**, adding receipt handling, deadline tracking, warranty display, shared app layout improvements, and reminder functionality.
 
-Users will be able to:
+Users are able to:
 
-- Upload receipts  
-- Track return deadlines  
-- Track warranty expiration  
-- Receive reminders (optional/stretch)  
+- Upload and store receipts
+- Auto-fill item fields from receipt images
+- Track return deadlines
+- Track warranty expiration
+- View return and warranty status directly in the UI
+- Use a cleaner split between dashboard overview and item management
+- Receive automated reminder support
 
 ---
 
@@ -256,94 +259,181 @@ Users will be able to:
 
 ---
 
-## FR5 – Upload Receipt
+## FR5 – Upload Receipt File
 **Priority:** 1  
 **Type:** Functional Requirement  
-**Status:** Planned (Sprint 3)
+**Related Issue:** `[FR-5] Upload Receipt File`  
+**Status:** Completed (Sprint 3)
 
 **Description:**  
-Allow users to upload and store receipt files.
+Allow users to upload and store receipt files and connect them to item records.
 
-**Planned Tasks:**
-- Integrate Supabase Storage  
-- Upload image/PDF files  
-- Store file URL in `receipt_url`  
-- Display uploaded receipts in UI  
+**Completed Tasks:**
+- Uploaded receipts to a `receipts` bucket in Supabase Storage
+- Stored the public file URL in `receipt_url`
+- Allowed Add Item and Edit Item flows to attach a receipt file
+- Added an Upload Receipt section on `/items`
+- Linked uploaded files to item records
+- Added receipt viewing functionality from item cards
+- Allowed receipt replace/remove behavior
+- Removed receipt files from storage when deleting an item
+- Added receipt scan + auto-fill flow using OpenAI
+- Parsed item name, store, purchase date, category, price, return window, and warranty duration from supported image files
+- Added camera-friendly photo input using `capture="environment"`
+- Increased server action body limit for uploads
 
-**Owners:**  
-- Backend: Adam Saadeh  
-- Frontend: Yousef Eltobji  
+**Owner:**  
+- Fullstack: Omar Ghabbour  
 
 ---
 
-## FR11 – Calculate Return Deadline
+## FR8 – View Item Inventory List (Sprint 3 Enhancements)
 **Priority:** 1  
 **Type:** Functional Requirement  
-**Status:** Planned (Sprint 3)
+**Related Issue:** `[FR-8] View Item Inventory List`  
+**Status:** Completed (Sprint 3)
 
 **Description:**  
-Automatically calculate return deadlines for items.
+Improve the signed-in dashboard and item management experience by separating overview content from item management and using a shared authenticated app shell.
 
-**Planned Tasks:**
-- Add return duration field  
-- Compute deadline from purchase date  
-- Store deadline in database  
+**Completed Tasks:**
+- Split `/dashboard` and `/items` into separate routes
+- Made `/dashboard` an overview-only page
+- Moved Add Item, item list, and edit/delete functionality to `/items`
+- Added shared `app/(app)/layout.tsx`
+- Added shared sidebar with active route state
+- Updated sidebar navigation to use `/items` instead of `#items`
+- Added dashboard overview cards:
+  - snapshot
+  - upcoming return deadlines
+  - expiring warranties
+  - spending overview
+  - recently added items
+- Updated revalidation for both `/dashboard` and `/items`
 
 **Owner:**  
-- Backend: Omar Ghabbour  
+- Fullstack: Kotyba Abuchaar  
 
 ---
 
-## FR12 – Display Return Countdown
+## FR11 – Record Return Policy Duration / Calculate Return Deadline
 **Priority:** 1  
 **Type:** Functional Requirement  
-**Status:** Planned (Sprint 3)
+**Related Issue:** `[FR-11] Record Return Policy Duration`  
+**Status:** Completed (Sprint 3)
 
 **Description:**  
-Display countdown for return deadlines.
+Allow users to enter return window duration and automatically calculate return deadlines.
 
-**Planned Tasks:**
-- Countdown UI component  
-- Color indicators (green/yellow/red)  
-- Dynamic updates  
+**Completed Tasks:**
+- Added return window input field to Add Item form
+- Added return window input field to ItemCard edit mode
+- Updated backend item types to include return fields
+- Updated backend actions to calculate return deadline from purchase date
+- Added return deadline badge display to item cards
+- Added visual styling for return deadline status
 
 **Owner:**  
-- Frontend: Yousef Eltobji  
+- Fullstack: Yousef Eltobji  
 
 ---
 
-## FR13 – Warranty Tracking
+## FR13 – Display Return Countdown Timer / Warranty Status Display
 **Priority:** 1  
 **Type:** Functional Requirement  
-**Status:** Planned (Sprint 3)
+**Related Issue:** `[FR-13] Display Return Countdown Timer`  
+**Status:** Completed (Sprint 3)
 
 **Description:**  
-Track warranty expiration for items.
+Display deadline and warranty status information directly in the UI so users can quickly understand upcoming return and warranty deadlines.
 
-**Planned Tasks:**
-- Add warranty duration field  
-- Calculate expiration date  
-- Display warranty status  
+**Completed Tasks:**
+- Added return display UI (`FR-13-1`)
+- Added warranty display UI (`FR-13-2`)
+- Added visual deadline indicators on item cards
+- Fixed bug where deadline visuals would not update correctly
+- Improved consistency of return and warranty display behavior
 
 **Owner:**  
-- Frontend: Kotyba Abuchaar  
+- Frontend: Salem Kalefa  
 
 ---
 
-## FR14 – Notifications (Stretch Goal)
-**Priority:** 2  
+## FR14 – Record Warranty Information / Calculate Warranty Expiration
+**Priority:** 1  
 **Type:** Functional Requirement  
-**Status:** Planned (Sprint 3)
+**Related Issue:** `[FR-14] Record Warranty Information`  
+**Status:** Completed (Sprint 3)
 
 **Description:**  
-Notify users about upcoming deadlines.
+Allow users to enter warranty duration and automatically calculate expiration dates.
 
-**Planned Tasks:**
-- Create notification system  
-- Trigger alerts before deadlines  
+**Completed Tasks:**
+- Added warranty duration input to Add Item form
+- Added warranty duration input to ItemCard edit mode
+- Updated backend item types to include warranty fields
+- Updated backend actions to calculate warranty expiration from purchase date
+- Added warranty expiration badge display to item cards
 
 **Owner:**  
-- Backend: Omar Ghabbour  
+- Fullstack: Yousef Eltobji  
+
+---
+
+## FR17 – Send Return Deadline Notifications
+**Priority:** 1  
+**Type:** Functional Requirement  
+**Related Issue:** `[FR-17] Send Return Deadline Notifications`  
+**Status:** Completed (Sprint 3)
+
+**Description:**  
+Notify users before return deadlines expire.
+
+**Completed Tasks:**
+- Added return notification functionality
+- Connected reminder logic to return deadline tracking
+- Included support for automated reminder scheduling
+
+**Owner:**  
+- Salem, Yousef, Adam
+
+---
+
+## FR18 – Send Warranty Expiration Notifications
+**Priority:** 1  
+**Type:** Functional Requirement  
+**Related Issue:** `[FR-18] Send Warranty Expiration Notifications`  
+**Status:** Completed (Sprint 3)
+
+**Description:**  
+Notify users before warranties expire.
+
+**Completed Tasks:**
+- Added warranty expiration notification functionality
+- Connected reminder logic to warranty expiration tracking
+- Included support for automated reminder scheduling
+
+**Owner:**  
+- Salem, Yousef, Adam
+
+---
+
+## FR19 – Schedule Automated Reminders
+**Priority:** 1  
+**Type:** Functional Requirement  
+**Related Issue:** `[FR-19] Schedule Automated Reminders`  
+**Status:** Completed (Sprint 3)
+
+**Description:**  
+Schedule automated reminders for return and warranty deadlines.
+
+**Completed Tasks:**
+- Added reminder scheduling support
+- Integrated automated reminder behavior with deadline tracking features
+- Enabled reminder-related logic for return and warranty notifications
+
+**Owner:**  
+- Salem  
 
 ---
 
