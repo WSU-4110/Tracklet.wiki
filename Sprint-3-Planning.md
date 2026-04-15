@@ -1,4 +1,4 @@
-# Sprint 3 Plan (UPDATED)
+# Sprint 3 Plan
 
 
 ## Sprint 3 Meeting Details
